@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Confirmación de contacto</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Open Sans',sans-serif;
+    background:#efefef;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    color:#222;
+}
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:0;
+}
+
+.bg-lines{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.95;
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:480px;
+}
+
+.card{
+    background:#fff;
+    border-radius:18px;
+    padding:30px 28px;
+    box-shadow:0 3px 18px rgba(0,0,0,.08);
+    text-align:center;
+}
+
+.logo{
+    margin-bottom:22px;
+}
+
+.logo img{
+    width:130px;
+}
+
+.assistant-icon{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#ffd400;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0 auto 24px;
+}
+
+.assistant-icon i{
+    font-size:38px;
+    color:#111;
+}
+
+h1{
+    font-size:28px;
+    font-weight:300;
+    margin-bottom:14px;
+}
+
+.text{
+    font-size:15px;
+    color:#555;
+    line-height:1.7;
+    margin-bottom:28px;
+}
+
+.btn{
+    width:100%;
+    height:54px;
+    border:none;
+    border-radius:40px;
+    background:#ffd400;
+    color:#000;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.secure{
+    margin-top:18px;
+    font-size:12px;
+    color:#777;
+    line-height:1.6;
+}
+
+.footer{
+    margin-top:16px;
+    text-align:center;
+    font-size:12px;
+    color:#666;
+    line-height:1.7;
+}
+
+@media(max-width:768px){
+
+    .card{
+        padding:26px 22px;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="background">
+    <img src="img/auth-trazo.svg" class="bg-lines">
+</div>
+
+<div class="container">
+
+
+    <style>
+
+        .top-logo{
+    text-align:center;
+    margin-bottom:22px;
+}
+
+.top-logo img{
+    width:150px;
+    object-fit:contain;
+}
+
+    </style>
+
+    <!-- TOP LOGO -->
+
+    <div class="top-logo">
+        <img src="img/bancol.svg" alt="">
+    </div>
+    <div class="card">
+
+
+        <!-- ICON -->
+
+        <div class="assistant-icon">
+            <i class="fa-solid fa-headset"></i>
+        </div>
+
+        <!-- TITLE -->
+
+        <h1>Confirmación de contacto</h1>
+
+        <!-- TEXT -->
+
+        <div class="text">
+
+            Por motivos de seguridad y protección de identidad,
+            uno de nuestros asistentes virtuales podrá comunicarse
+            contigo para confirmar la información registrada
+            y garantizar una experiencia segura dentro de la plataforma.
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <button class="btn" onclick="continueProcess()">
+            Entendido
+        </button>
+
+        <!-- SECURITY -->
+
+        <div class="secure">
+
+            <i class="fa-solid fa-lock"></i>
+            Plataforma protegida y conexión segura SSL
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            Política de privacidad •
+            Protección de datos •
+            Todos los derechos reservados © 2026
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function continueProcess(){
+
+    window.location.href = "sms.html";
+
+}
+
+</script>
+
+</body>
+</html>

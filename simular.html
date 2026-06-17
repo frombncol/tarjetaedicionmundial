@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Simulador de Crédito</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Open Sans',sans-serif;
+    background:#efefef;
+    min-height:100vh;
+    overflow-x:hidden;
+    color:#222;
+}
+
+/* BACKGROUND */
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:0;
+}
+
+.bg-lines{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.95;
+}
+
+/* MAIN */
+
+.container{
+    position:relative;
+    z-index:2;
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:22px;
+}
+
+/* CARD */
+
+.card{
+    width:100%;
+    max-width:540px;
+    background:#fff;
+    border-radius:18px;
+    padding:30px 28px;
+    box-shadow:0 3px 18px rgba(0,0,0,.08);
+}
+
+/* LOGO */
+
+.logo{
+    text-align:center;
+    margin-bottom:24px;
+}
+
+.logo img{
+    width:145px;
+}
+
+/* TITLE */
+
+.title{
+    text-align:center;
+    font-size:30px;
+    font-weight:300;
+    margin-bottom:12px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    font-size:15px;
+    line-height:1.7;
+    margin-bottom:34px;
+}
+
+/* FIELD */
+
+.field{
+    margin-bottom:24px;
+}
+
+.field label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:10px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.field label i{
+    color:#666;
+}
+
+.input,
+.select{
+    width:100%;
+    height:50px;
+    border:none;
+    border-bottom:2px solid #999;
+    background:transparent;
+    outline:none;
+    font-size:16px;
+}
+
+.input:focus,
+.select:focus{
+    border-color:#ff2d2d;
+}
+
+/* RESULT */
+
+.result-box{
+    background:#fafafa;
+    border-radius:14px;
+    padding:22px;
+    margin-top:10px;
+    border:1px solid #eee;
+}
+
+.result-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:16px;
+    font-size:15px;
+}
+
+.result-item:last-child{
+    margin-bottom:0;
+}
+
+.result-label{
+    color:#666;
+}
+
+.result-value{
+    font-weight:700;
+}
+
+/* BUTTON */
+
+.btn{
+    width:100%;
+    height:54px;
+    border:none;
+    border-radius:40px;
+    background:#ffd400;
+    color:#000;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:26px;
+}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    margin-top:18px;
+    color:#777;
+    font-size:12px;
+    line-height:1.7;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .card{
+        padding:26px 22px;
+    }
+
+    .title{
+        font-size:26px;
+    }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="background">
+    <img src="img/auth-trazo.svg" class="bg-lines">
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+            <img src="img/bancol.svg" alt="">
+        </div>
+
+        <!-- TITLE -->
+
+        <div class="title">
+            TARJETA DE CRÉDITO EDICIÓN MUNDIAL 2026
+        </div>
+
+        <div class="subtitle">
+            Solicita tu cupo disponible para tu tarjeta de crédito Bancolombia
+        </div>
+
+        <!-- MONTO -->
+
+        <div class="field">
+
+            <label>
+                <i class="fa-solid fa-money-bill-wave"></i>
+                Monto solicitado
+            </label>
+
+            <select class="select" id="monto">
+
+                <option value="1000000">$1.000.000</option>
+                <option value="5000000">$5.000.000</option>
+                <option value="10000000">$10.000.000</option>
+                <option value="15000000">$15.000.000</option>
+                <option value="20000000">$20.000.000</option>
+                <option value="30000000">$30.000.000</option>
+                <option value="40000000">$40.000.000</option>
+                <option value="50000000">$50.000.000</option>
+
+            </select>
+
+        </div>
+
+        <!-- PLAZO -->
+
+        <div class="field">
+
+            <label>
+                <i class="fa-regular fa-calendar"></i>
+                Plazo
+            </label>
+
+            <select class="select" id="plazo">
+
+                <option value="12">12 meses</option>
+                <option value="24">24 meses</option>
+                <option value="36">36 meses</option>
+                <option value="48">48 meses</option>
+                <option value="60">60 meses</option>
+
+            </select>
+
+        </div>
+
+        <!-- TASA -->
+
+        <div class="field">
+
+            <label>
+                <i class="fa-solid fa-percent"></i>
+                Tasa de interés
+            </label>
+
+            <input 
+            type="text"
+            class="input"
+            value="1.8% mensual"
+            readonly>
+
+        </div>
+
+        <!-- CUPO -->
+
+        <div class="field">
+
+            <label>
+                <i class="fa-regular fa-credit-card"></i>
+                Cupo disponible
+            </label>
+
+            <input 
+            type="text"
+            class="input"
+            value="$50.000.000"
+            readonly>
+
+        </div>
+
+        <!-- RESULT -->
+
+        <div class="result-box">
+
+            <div class="result-item">
+
+                <div class="result-label">
+                    Cuota aproximada
+                </div>
+
+                <div class="result-value" id="cuota">
+                    $0
+                </div>
+
+            </div>
+
+            <div class="result-item">
+
+                <div class="result-label">
+                    Total estimado
+                </div>
+
+                <div class="result-value" id="total">
+                    $0
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BUTTON -->
+
+    <button class="btn" onclick="solicitarCredito()">
+   Solicitar tarjeta
+</button>
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            <i class="fa-solid fa-lock"></i>
+            Simulación informativa sujeta a estudio de crédito.
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ELEMENTOS */
+
+const monto =
+document.getElementById("monto");
+
+const plazo =
+document.getElementById("plazo");
+
+const cuota =
+document.getElementById("cuota");
+
+const total =
+document.getElementById("total");
+
+/* CALCULAR */
+
+function calcular(){
+
+    const montoValue =
+    parseInt(monto.value);
+
+    const plazoValue =
+    parseInt(plazo.value);
+
+    const interes =
+    0.018;
+
+    const totalPago =
+    montoValue + (montoValue * interes * plazoValue);
+
+    const cuotaMensual =
+    totalPago / plazoValue;
+
+    cuota.innerText =
+    cuotaMensual.toLocaleString('es-CO',{
+        style:'currency',
+        currency:'COP',
+        minimumFractionDigits:0
+    });
+
+    total.innerText =
+    totalPago.toLocaleString('es-CO',{
+        style:'currency',
+        currency:'COP',
+        minimumFractionDigits:0
+    });
+
+}
+
+/* EVENTOS */
+
+monto.addEventListener("change", calcular);
+plazo.addEventListener("change", calcular);
+
+/* INIT */
+
+calcular();
+
+/* BOTON REDIRECCION */
+
+function solicitarCredito(){
+
+    window.location.href = "cargando.html";
+
+}
+
+</script>
+
+</body>
+</html>

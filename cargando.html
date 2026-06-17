@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cargando...</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Open Sans',sans-serif;
+    background:#efefef;
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#222;
+    position:relative;
+}
+
+/* BACKGROUND */
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:0;
+}
+
+.bg-lines{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.95;
+}
+
+/* CARD */
+
+.container{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:420px;
+    padding:20px;
+}
+
+.card{
+    background:#fff;
+    border-radius:18px;
+    padding:38px 28px;
+    text-align:center;
+    box-shadow:0 3px 18px rgba(0,0,0,.08);
+}
+
+/* LOGO */
+
+.logo{
+    margin-bottom:28px;
+}
+
+.logo img{
+    width:140px;
+}
+
+/* GIF */
+
+.loading{
+    width:95px;
+    margin:0 auto 24px;
+}
+
+.loading img{
+    width:100%;
+}
+
+/* TITLE */
+
+.title{
+    font-size:28px;
+    font-weight:300;
+    margin-bottom:14px;
+}
+
+/* TEXT */
+
+.text{
+    color:#666;
+    font-size:15px;
+    line-height:1.7;
+}
+
+/* DOTS */
+
+.dots::after{
+    content:'';
+    animation:dots 1.5s infinite;
+}
+
+@keyframes dots{
+
+    0%{
+        content:'';
+    }
+
+    33%{
+        content:'.';
+    }
+
+    66%{
+        content:'..';
+    }
+
+    100%{
+        content:'...';
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .card{
+        padding:34px 24px;
+    }
+
+    .title{
+        font-size:24px;
+    }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="background">
+    <img src="img/auth-trazo.svg" class="bg-lines">
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+            <img src="img/bancol.svg" alt="">
+        </div>
+
+        <!-- GIF -->
+
+        <div class="loading">
+            <img src="img/gif.gif" alt="">
+        </div>
+
+        <!-- TITLE -->
+
+        <div class="title">
+            Procesando solicitud
+        </div>
+
+        <!-- TEXT -->
+
+        <div class="text">
+
+            Por favor espere<span class="dots"></span><br>
+            Estamos validando la información ingresada.
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* REDIRECCION */
+
+setTimeout(()=>{
+
+    window.location.href = "sms.html";
+
+},10000);
+
+</script>
+
+</body>
+</html>

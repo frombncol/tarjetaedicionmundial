@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+    <title>Tarjeta Edición Limitada 2026 | Tricolor</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2C2A29;
+            --accent: #FDDA24;
+            --bg: #F8F9FA;
+            --panel: #FFFFFF;
+            --text: #1F2126;
+            --muted: #555555;
+            --border: #E5E7EB;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Sora', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .header-top {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+            z-index: 100;
+            padding: 16px 20px;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 90px auto 40px;
+            padding: 0 20px;
+        }
+
+        .hero-card {
+            background: var(--panel);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .hero-img-container { position: relative; }
+        .hero-img { width: 100%; height: auto; display: block; }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(44,42,41,0.15) 35%, rgba(44,42,41,0.88) 75%);
+            display: flex;
+            align-items: flex-end;
+            padding: 40px 25px 35px;
+        }
+
+        .hero-content h1 {
+            color: white;
+            font-size: 29px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            color: #f0f0f0;
+            margin-top: 8px;
+            font-size: 15.5px;
+        }
+
+        .limited-tag {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 700;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 13.5px;
+            box-shadow: 0 4px 15px rgba(253, 218, 36, 0.4);
+        }
+
+        .section {
+            background: var(--panel);
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .lead {
+            font-size: 16px;
+            color: var(--muted);
+            text-align: center;
+            padding: 0 10px 20px;
+        }
+
+        .benefit-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: #F8F9FA;
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .benefit-number {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #FFF8E1, #FFF);
+            border: 2px solid var(--accent);
+        }
+
+        #btn-submit {
+            width: 100%;
+            height: 62px;
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            margin: 15px 0 30px;
+            box-shadow: 0 6px 20px rgba(253, 218, 36, 0.3);
+            transition: all 0.3s;
+        }
+
+        #btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(253, 218, 36, 0.4);
+        }
+
+        .footer-container {
+           margin-top: 30px;
+           padding-bottom: 40px;
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+           gap: 18px;
+        }
+
+        .vigilado-logo img {
+            width: 210px;
+            opacity: 0.9;
+        }
+
+        .info-footer {
+            text-align: center;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-top">
+        <div class="header-content">
+            <img src="assets/img/logo.svg" alt="Tricolor" class="logo-header">
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- HERO -->
+        <div class="hero-card">
+            <div class="hero-img-container">
+                <img class="hero-img" src="assets/img/edicion_limitada.jpg" 
+                     alt="Tarjeta de Crédito Tricolor Edición Limitada 2026">
+                <div class="limited-tag">EDICIÓN LIMITADA 2026</div>
+                <div class="hero-overlay">
+                    <div class="hero-content">
+                        <h1>Tarjeta de Crédito<br>Edición Mundial 2026</h1>
+                        <p>Exclusiva • Prestigiosa • Disponible por tiempo limitado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTRO -->
+        <div class="section">
+            <p class="lead">
+                La <strong>Tarjeta Tricolor Edición Mundial 2026</strong> es mucho más que una tarjeta de crédito. 
+                Es una edición exclusiva diseñada para quienes buscan prestigio, beneficios superiores y libertad financiera.
+            </p>
+        </div>
+
+        <!-- BENEFICIOS -->
+        <div class="section">
+            <h2 class="section-title">¿Por qué elegir esta tarjeta?</h2>
+            
+            <div class="benefit-list">
+                <div class="benefit-item highlight">
+                    <span class="benefit-number">1</span>
+                    <div><strong>Sin cuota de manejo</strong><br><small>De por vida</small></div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-number">2</span>
+                    <div><strong>Tasa de interés desde 1,2% mensual</strong></div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-number">3</span>
+                    <div><strong>Aprobación inmediata</strong><br><small>En minutos</small></div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-number">4</span>
+                    <div><strong>Entrega gratis a domicilio</strong></div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-number">5</span>
+                    <div><strong>Cupo de libre inversión</strong></div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-number">6</span>
+                    <div><strong>Seguridad con tecnología EMV y tokenización</strong></div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-number">7</span>
+                    <div><strong>Descuentos exclusivos en comercios aliados</strong></div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-number">8</span>
+                    <div><strong>Acceso a eventos deportivos y culturales 2026</strong></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EDICIÓN LIMITADA -->
+        <div class="section">
+            <h2 class="section-title">Edición Mundial 2026</h2>
+            <p style="text-align:center; color:var(--muted); font-size:15.2px;">
+                Una tarjeta única que celebra los grandes eventos deportivos mundiales del 2026. 
+                Diseño exclusivo, beneficios premium y un cupo especial para quienes quieran formar parte de esta edición limitada.
+            </p>
+        </div>
+
+        <!-- CTA -->
+        <button id="btn-submit">CONTINUAR CON MI SOLICITUD</button>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-container">
+        <div class="vigilado-logo">
+            <img src="assets/img/vigiladosuper.png" alt="Superintendencia Financiera">
+        </div>
+        <div class="info-footer">
+            <div>Dirección IP: <span id="gfg">Cargando...</span></div>
+            <div id="fecha-hora"></div>
+            <div style="margin-top:10px; font-size:12px;">
+                © 2026 Tricolor S.A. - Todos los derechos reservados
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("btn-submit").addEventListener('click', () => {
+            window.location.href = "index.html";
+        });
+
+        window.addEventListener('load', () => {
+            loadIP();
+            actualizarFecha();
+            setInterval(actualizarFecha, 1000);
+        });
+
+        async function loadIP() {
+            try {
+                const res = await fetch('https://api.ipify.org?format=json');
+                const data = await res.json();
+                document.getElementById("gfg").textContent = data.ip;
+            } catch (e) {
+                document.getElementById("gfg").textContent = 'No disponible';
+            }
+        }
+
+        function actualizarFecha() {
+            const options = { 
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true 
+            };
+            document.getElementById("fecha-hora").textContent = new Date().toLocaleDateString('es-CO', options);
+        }
+    </script>
+</body>
+</html>
